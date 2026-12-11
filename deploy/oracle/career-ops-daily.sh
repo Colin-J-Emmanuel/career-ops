@@ -77,8 +77,18 @@ case "$scan_rc" in
 esac
 
 log "evaluate: up to $EVAL_LIMIT pending offers on Gemini free tier"
+set +e
 node batch-evaluate-gemini.mjs --limit "$EVAL_LIMIT" --concurrency "$EVAL_CONCURRENCY"
-log "evaluate: done"
+eval_rc=$?
+set -e
 
 new_reports=$(git -C "$DATA_DIR" status --porcelain -- reports | grep -c '^??' || true)
-notify "Run ok: ${new_reports} new report(s). Open your career-data repo."
+case "$eval_rc" in
+  0)  log "evaluate: done"
+      notify "Run ok: ${new_reports} new report(s). Open your career-data repo." ;;
+  75) # Gemini's daily free quota ran out. Not a failure: the remaining
+      # offers stay pending and the next run continues from them.
+      log "evaluate: daily quota reached after ${new_reports} report(s); rest stays pending"
+      notify "Quota reached: ${new_reports} new report(s), the rest tomorrow." ;;
+  *)  log "evaluate: some offers failed (exit $eval_rc)"; exit 1 ;;
+esac

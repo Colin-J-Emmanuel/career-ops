@@ -85,7 +85,9 @@ journalctl -u career-ops -f
 |---|---|
 | Network down, every board fails | scan exits 2, no evaluation, unit marked failed, phone alert |
 | One board down | scan still exits 0 and the other boards are processed |
-| Gemini quota or API error | evaluation step fails, reports already written are still pushed |
+| Gemini per-minute limit, 5xx, network blip | retried with capped, jittered backoff that follows Gemini's retry hint |
+| Gemini **daily** quota used up | no new offers are started, the rest stay pending for tomorrow, exit 75 → logged as OK, phone note |
+| Bad key, bad request, any other offer failure | that offer stays pending, exit 1 → unit marked failed, phone alert; reports already written are still pushed |
 | Run still going when the next one starts | the second run sees the lock and exits 0 |
 | VM was off at 7:13 | `Persistent=true` runs it once at boot |
 | Run hangs | systemd kills it after 2 h |
