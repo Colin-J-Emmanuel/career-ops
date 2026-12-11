@@ -1,0 +1,23 @@
+[Unit]
+Description=career-ops daily scan + evaluation
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+WorkingDirectory=/home/ubuntu/career-ops
+# Secrets (GEMINI_API_KEY, NTFY_TOPIC, EVAL_LIMIT). chmod 600, owned by ubuntu.
+EnvironmentFile=/home/ubuntu/.config/career-ops/env
+Environment=HOME=/home/ubuntu
+Environment=CAREER_OPS_ROOT=/home/ubuntu/career-data
+ExecStart=/usr/bin/bash /home/ubuntu/career-ops/deploy/oracle/career-ops-daily.sh
+# A hung browser or API call must not run forever.
+TimeoutStartSec=2h
+# Be a polite neighbour on a 1-OCPU box.
+Nice=10
+IOSchedulingClass=idle
+# Light hardening: the job only needs its own home directory.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full

@@ -1,0 +1,12 @@
+[Unit]
+Description=Run career-ops every morning
+
+[Timer]
+# 7:13am New York time, every day.
+OnCalendar=*-*-* 07:13:00 America/New_York
+# If the VM was stopped at 7:13, run once when it comes back.
+Persistent=true
+RandomizedDelaySec=10m
+
+[Install]
+WantedBy=timers.target
