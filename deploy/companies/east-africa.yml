@@ -1,0 +1,25 @@
+# Companies building in East Africa / African fintech, mobile money and
+# connectivity: the problem space Sauti works in. Same commands as us-ai-newgrad.yml.
+companies:
+  - name: M-KOPA
+    slug: mkopa
+  - name: Wave
+    slug: wave
+    website: wave.com
+  - name: Flutterwave
+  - name: Chipper Cash
+    slug: chippercash
+  - name: Kopo Kopo
+  - name: Twiga Foods
+  - name: Zipline
+  - name: Sendwave
+  - name: Onafriq
+  - name: Cellulant
+  - name: Moringa School
+  - name: Africa's Talking
+    website: africastalking.com
+  - name: Pezesha
+  - name: Kasha
+  - name: Lipa Later
+  - name: NALA
+    website: nala.com

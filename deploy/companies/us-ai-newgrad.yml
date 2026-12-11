@@ -1,0 +1,66 @@
+# US companies with new-grad / early-career SWE or AI-engineering hiring that the
+# default portals list does not track. Names only: discover-ats.mjs probes each
+# ATS for the real board and prints what it found. Nothing is written without --write.
+#
+#   CAREER_OPS_ROOT=~/career-data node discover-ats.mjs --in deploy/companies/us-ai-newgrad.yml --summary
+#   CAREER_OPS_ROOT=~/career-data node discover-ats.mjs --in deploy/companies/us-ai-newgrad.yml --write
+companies:
+  # -- AI labs and model/infra companies --
+  - name: Scale AI
+  - name: Databricks
+  - name: Anysphere          # Cursor
+    website: cursor.com
+  - name: Cognition
+  - name: Harvey
+  - name: Replit
+  - name: Modal
+  - name: Baseten
+  - name: Together AI
+    slug: togetherai
+  - name: Fireworks AI
+    slug: fireworksai
+  - name: Groq
+  - name: Cerebras
+  - name: Character.AI
+    slug: character
+  - name: Hebbia
+  - name: Writer
+  - name: Abridge
+  - name: Ambience Healthcare
+  - name: Pika
+  - name: Suno
+  # -- Developer tools and infrastructure --
+  - name: Linear
+  - name: Vanta
+  - name: PostHog
+  - name: Neon
+  - name: Railway
+  - name: Warp
+  - name: Sourcegraph
+  - name: Cloudflare
+  - name: Datadog
+  - name: MongoDB
+  - name: Figma
+  - name: Notion
+  # -- Fintech (payments experience: Stripe, Sauti) --
+  - name: Stripe
+  - name: Ramp
+  - name: Plaid
+  - name: Brex
+  - name: Mercury
+  - name: Rippling
+  - name: Chime
+  - name: Robinhood
+  - name: Coinbase
+  # -- Large consumer tech with new-grad programs --
+  - name: Airbnb
+  - name: DoorDash
+  - name: Instacart
+  - name: Pinterest
+  - name: Reddit
+  - name: Discord
+  - name: Duolingo
+  - name: Lyft
+  - name: Dropbox
+  - name: Asana
+  - name: Anduril
